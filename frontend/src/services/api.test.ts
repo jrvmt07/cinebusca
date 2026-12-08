@@ -1,0 +1,10 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { api } from "./api";
+afterEach(() => vi.unstubAllGlobals());
+describe("Contrato FastAPI", () => {
+  it("pesquisa títulos codificados", async () => { const fetcher = vi.fn().mockResolvedValue(new Response("[]", { status: 200 })); vi.stubGlobal("fetch", fetcher); await api.search("https://api.example.test", "Clube da Luta"); expect(fetcher.mock.calls[0]?.[0]).toBe("https://api.example.test/filmes?titulo=Clube%20da%20Luta"); });
+  it("aceita criação HTTP 201", async () => { vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response('{"id":42}', { status: 201 }))); const result = await api.create("https://api.example.test", { tmdb_id: 157336, titulo: "Interestelar", poster: null, genero: "Ficção científica", ano: 2014, status: "assistir_mais_tarde", nota: null }); expect(result.id).toBe(42); });
+  it("DELETE usa id do registro e aceita 204 sem JSON", async () => { const fetcher = vi.fn().mockResolvedValue(new Response(null, { status: 204 })); vi.stubGlobal("fetch", fetcher); await expect(api.remove("https://api.example.test", 42)).resolves.toBeUndefined(); expect(fetcher.mock.calls[0]?.[0]).toBe("https://api.example.test/watchlist/42"); expect(fetcher.mock.calls[0]?.[1].method).toBe("DELETE"); });
+  it("PATCH usa id do registro e a avaliação pessoal", async () => { const fetcher = vi.fn().mockResolvedValue(new Response('{"id":42,"nota":4.5}', { status: 200 })); vi.stubGlobal("fetch", fetcher); await api.update("https://api.example.test", 42, { status: "assistido", nota: 4.5 }); expect(fetcher.mock.calls[0]?.[0]).toBe("https://api.example.test/watchlist/42"); expect(JSON.parse(fetcher.mock.calls[0]?.[1].body)).toEqual({ status: "assistido", nota: 4.5 }); });
+  it.each([404, 409, 422])("trata HTTP %s como erro", async (status) => { vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status }))); await expect(api.get("https://api.example.test", 42)).rejects.toMatchObject({ status }); });
+});

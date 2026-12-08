@@ -1,66 +1,84 @@
-🎬 CineBusca
+# 🎬 CineBusca
 
-Sistema de busca de filmes desenvolvido em Python, utilizando orientação a objetos e consumo de APIs.
+Aplicação FullStack para pesquisa, organização e avaliação de filmes, integrada à API do The Movie Database (TMDB).
 
-O CineBusca permite pesquisar filmes pelo título e consultar informações como ano de lançamento, gênero, avaliação, sinopse e plataformas de streaming disponíveis no Brasil.
+## Objetivo
 
-✨ Funcionalidades
+O CineBusca busca facilitar a descoberta de filmes e suas plataformas de streaming, permitindo que o usuário organize sua coleção pessoal e registre suas avaliações.
 
-🔎 Busca de filmes pelo título.
+## Funcionalidades
 
-🎞️ Exibição dos filmes encontrados.
+- Pesquisa de filmes em tempo real.
+- Consulta de plataformas de streaming disponíveis no Brasil.
+- Lista de filmes para assistir mais tarde.
+- Gerenciamento de filmes assistidos.
+- Avaliações pessoais de 0,5 a 5 estrelas.
+- Edição e exclusão de registros.
+- Persistência de dados em SQLite.
 
-📅 Consulta do ano de lançamento.
+## Tecnologias utilizadas
 
-🎭 Identificação dos gêneros.
+### Backend
 
-⭐ Exibição da avaliação do filme.
+- Python
+- FastAPI
+- SQLAlchemy
+- SQLite
+- Pydantic
+- Requests
+- Uvicorn
+- Python-dotenv
 
-📝 Consulta da sinopse.
+### Frontend
 
-📺 Identificação das plataformas de streaming disponíveis no Brasil.
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
 
-🛠️ Tecnologias utilizadas
+### Ferramentas
 
-Python — linguagem principal.
+- Git e GitHub
+- Swagger
+- TMDB API
 
-FastAPI — desenvolvimento da API.
+## Recurso principal
 
-Requests — consumo de APIs HTTP.
+O principal recurso da aplicação é a Watchlist, responsável pelo gerenciamento da coleção de filmes do usuário.
 
-TMDB API — obtenção dos dados dos filmes.
+## Endpoints da API
 
-Render — hospedagem da API.
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | /filmes?titulo=nome | Pesquisar filmes |
+| GET | /watchlist | Listar coleção |
+| GET | /watchlist/{id} | Buscar registro |
+| POST | /watchlist | Adicionar filme |
+| PATCH | /watchlist/{id} | Atualizar registro |
+| DELETE | /watchlist/{id} | Remover filme |
 
-📂 Estrutura do projeto
+## Como executar
 
-cinebusca/
-├── api.py
-├── main.py
-├── filme.py
-├── consulta_filmes.py
-├── requirements.txt
-├── README.md
-└── .gitignore
+### 1. Clonar o repositório
 
-🚀 Como executar o projeto
-
-1. Clone o repositório
-
+```bash
 git clone https://github.com/jrvmt07/cinebusca.git
-
-2. Entre na pasta do projeto
-
 cd cinebusca
+```
 
-3. Instale as dependências
+### 2. Configurar o backend
 
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+```
 
-4. Execute a aplicação
+Crie um arquivo `.env` dentro da pasta backend:
 
-python main.py
+```env
+TMDB_TOKEN=seu_token
+```
 
-Pronto! Agora é só pesquisar o filme desejado.
-
-Observação: Não é necessário criar uma conta na TMDB nem configurar um token. O CineBusca utiliza uma API própria hospedada no Render, responsável por consultar e organizar os dados dos filmes.
+Inicie o servidor

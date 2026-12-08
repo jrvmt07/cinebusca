@@ -218,3 +218,42 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# CineBusca FullStack
+# ==========================================
+
+# Frontend - React / Vite
+node_modules/
+dist/
+dist-ssr/
+.output/
+.tanstack/
+.vite/
+.nitro/
+.wrangler/
+*.tsbuildinfo
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Banco de dados SQLite
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Visual Studio Code
+.vscode/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
