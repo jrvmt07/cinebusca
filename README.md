@@ -2,6 +2,11 @@
 
 Aplicação FullStack para pesquisa, organização e avaliação de filmes, integrada à API do The Movie Database (TMDB).
 
+## 🌐 Acesse o projeto
+
+- [Acessar CineBusca](https://cinebusca-xb4b-six.vercel.app/)
+- [Documentação da API](https://cinebusca-api.onrender.com/docs)
+
 ## Objetivo
 
 O CineBusca busca facilitar a descoberta de filmes e suas plataformas de streaming, permitindo que o usuário organize sua coleção pessoal e registre suas avaliações.
